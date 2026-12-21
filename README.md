@@ -4,9 +4,19 @@
 
 # Escape Reel Review
 
-Review Instagram Reels in **Claude Code** or **OpenAI Codex**. Get a timestamped edit list before publishing, or bring Instagram Insights after publishing to see where viewers skipped, shared, or visited your profile.
+Paste a public Instagram Reel link into **Claude Code** or **OpenAI Codex** for a review scored out of 100. Get a timestamped edit list before publishing, or bring Instagram Insights after publishing to see where viewers skipped, shared, or visited your profile.
 
 [Install for Claude Code](#claude-code) · [Install for Codex](#openai-codex) · [Try a review](#try-a-review) · [Scoring rubric](references/rubric.md)
+
+## Paste a Reel link
+
+After [installing the skill](#installation) and [media tools](#media-tools), paste a direct link such as `https://www.instagram.com/reel/SHORTCODE/` with the real Reel ID. If your app does not select the skill automatically, prefix the link with `/escape-reel-review` in Claude Code or `$escape-reel-review` in Codex.
+
+1. [The link helper](scripts/review_link.py) removes tracking parameters and downloads one public Reel with [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+2. FFmpeg extracts opening frames, timestamped previews and audio when available.
+3. The assistant reviews the clip and returns a scorecard, prioritized edits with timestamps, a revised opening and a call to action.
+
+Use links you have permission to process. The helper runs locally, ignores yt-dlp configuration and uses no browser cookies. It saves the clip and previews in a new system temporary folder. Remove that folder when finished if needed. Your assistant's media capabilities and data settings still apply.
 
 ## Choose a workflow
 
@@ -46,13 +56,21 @@ Open a new Codex session and select `$escape-reel-review` from the skills menu. 
 
 ### Media tools
 
-The instructions and rubric work without extra packages. The optional [score calculator](scripts/score.py) uses Python 3. The [local video helper](scripts/inspect_reel.py) also needs FFmpeg and ffprobe. On macOS with Homebrew, install missing tools with `brew install python ffmpeg`.
+Link reviews require Python 3, yt-dlp, FFmpeg and ffprobe on your PATH, plus network access to Instagram. Install them once on macOS with Homebrew.
+
+```bash
+brew install python yt-dlp ffmpeg
+```
+
+On other platforms, install [Python](https://www.python.org/downloads/), [yt-dlp](https://github.com/yt-dlp/yt-dlp#installation) and [FFmpeg](https://ffmpeg.org/download.html). Verify with `python3 --version`, `yt-dlp --version`, `ffmpeg -version` and `ffprobe -version`. The [score calculator](scripts/score.py) needs only Python. Insights analysis needs no downloader.
+
+**If a link fails**, use a direct `/reel/` or `/reels/` URL instead of a share redirect or profile. Instagram may restrict even public videos. Update yt-dlp with `brew upgrade yt-dlp` if installed via Homebrew. If access is limited, the clip requires login, or a download exceeds the helper's 500 MB limit, attach an MP4 or MOV. A link cannot supply private Insights.
 
 The helper extracts opening frames, preview sheets, the final frame, and audio when present. It writes local files and requires a new output folder. Your assistant needs suitable image and audio tools to interpret them. Use a private working folder outside the repository for footage, extracted media, and Insights screenshots.
 
 ## Try a review
 
-Attach a clip or give the assistant a file path it can read. If Instagram only shows a login page or thumbnail, use an MP4 or MOV. Mention the intended audience and the action you want viewers to take.
+Paste a Reel link, attach a clip, or give the assistant a file path it can read. If Instagram only shows a login page or thumbnail, use an MP4 or MOV. Mention the intended audience and the action you want viewers to take.
 
 **Claude Code · Before publishing**
 
