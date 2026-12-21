@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/escape-media-black.webp" alt="Escape Media" width="300">
+</p>
+
 # Escape Reel Review
 
 Review Instagram Reels in **Claude Code** or **OpenAI Codex**. Get a timestamped edit list before publishing, or bring Instagram Insights after publishing to see where viewers skipped, shared, or visited your profile.
