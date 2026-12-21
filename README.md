@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/escape-media-black.webp" alt="Escape Media" width="300">
+  <img src="assets/escape-media.png" alt="Escape Media" width="300">
 </p>
 
 # Escape Reel Review
